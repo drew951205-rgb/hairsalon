@@ -6,6 +6,7 @@ import {
   getContactEmailRecipient,
   getContactEmailSender,
 } from "./src/lib/emailConfig.js";
+import { handleSalonChatRequest } from "./src/lib/salonChatService.js";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -67,7 +68,11 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
+app.post("/api/salon-chat", async (req, res) => {
+  return handleSalonChatRequest(req, res, process.env);
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`Contact API running on http://localhost:${PORT}`);
+  console.log(`VOV API server running on http://localhost:${PORT}`);
 });
