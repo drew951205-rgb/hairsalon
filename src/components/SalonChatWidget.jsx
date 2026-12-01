@@ -106,6 +106,42 @@ const SalonChatWidget = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen || !window.matchMedia("(max-width: 768px)").matches) {
+      return undefined;
+    }
+
+    const scrollY = window.scrollY;
+    const prevBodyStyle = {
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      right: document.body.style.right,
+      overflow: document.body.style.overflow,
+      width: document.body.style.width,
+    };
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.position = prevBodyStyle.position;
+      document.body.style.top = prevBodyStyle.top;
+      document.body.style.left = prevBodyStyle.left;
+      document.body.style.right = prevBodyStyle.right;
+      document.body.style.width = prevBodyStyle.width;
+      document.body.style.overflow = prevBodyStyle.overflow;
+      window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+    };
+  }, [isOpen]);
+
   const sendMessage = async (rawText) => {
     const trimmed = rawText.trim();
     if (!trimmed || isLoading) {
@@ -222,7 +258,15 @@ const SalonChatWidget = () => {
   };
 
   return (
-    <div className={`salon-chat-root ${isOpen ? "is-open" : ""}`.trim()}>
+    <>
+      {isOpen ? (
+        <div
+          className="salon-chat-backdrop"
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+        />
+      ) : null}
+      <div className={`salon-chat-root ${isOpen ? "is-open" : ""}`.trim()}>
       <section
         className={`salon-chat-panel ${isOpen ? "is-open" : ""}`.trim()}
         role="dialog"
@@ -386,7 +430,8 @@ const SalonChatWidget = () => {
           {isOpen ? "收合" : "線上客服"}
         </span>
       </button>
-    </div>
+      </div>
+    </>
   );
 };
 

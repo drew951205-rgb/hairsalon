@@ -1,4 +1,4 @@
-/* 自定義樣式 */
+﻿/* 自定義樣式 */
 :root {
   color-scheme: light;
   --brand-bg: #fcf5f3;
@@ -3500,6 +3500,9 @@ section.py-5 {
 .salon-chat-messages {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 1rem 1rem 0.75rem;
   display: flex;
   flex-direction: column;
@@ -3741,10 +3744,24 @@ section.py-5 {
   box-shadow: none;
 }
 
+.salon-chat-backdrop {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  .salon-chat-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 105;
+    background: rgba(43, 43, 49, 0.24);
+    backdrop-filter: blur(2px);
+    touch-action: none;
+  }
+
   .salon-chat-root {
     right: 1rem;
-    bottom: 9.25rem;
+    bottom: 5.5rem;
   }
 
   .salon-chat-launcher {
@@ -3755,7 +3772,7 @@ section.py-5 {
 
   .salon-chat-panel {
     width: calc(100vw - 2rem);
-    max-height: min(460px, calc(100vh - 14rem));
+    max-height: min(520px, calc(100vh - 10rem));
     border-radius: 20px;
   }
 }
@@ -3768,4 +3785,3 @@ section.py-5 {
     filter: none;
   }
 }
-
