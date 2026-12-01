@@ -215,7 +215,9 @@ const SalonChatWidget = () => {
       ]);
     } finally {
       setIsLoading(false);
-      inputRef.current?.focus();
+      if (!window.matchMedia("(max-width: 768px)").matches) {
+        inputRef.current?.focus();
+      }
     }
   };
 
