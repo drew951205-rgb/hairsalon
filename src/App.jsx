@@ -24,6 +24,7 @@ const ChiayiExosomeScalpSpa = lazy(() => import("./pages/ChiayiExosomeScalpSpa")
 const ChiayiScalpSpa = lazy(() => import("./pages/ChiayiScalpSpa"));
 const Seo = lazy(() => import("./components/Seo"));
 const ErrorBoundary = lazy(() => import("./components/ErrorBoundary"));
+const SalonChatWidget = lazy(() => import("./components/SalonChatWidget"));
 const Analytics = lazy(() =>
   import("@vercel/analytics/react").then((module) => ({ default: module.Analytics }))
 );
@@ -379,6 +380,11 @@ const AppShell = () => {
       </main>
 
       {!isBookingPage && <Footer />}
+      {!isBookingPage && (
+        <Suspense fallback={null}>
+          <SalonChatWidget />
+        </Suspense>
+      )}
     </div>
   );
 };
