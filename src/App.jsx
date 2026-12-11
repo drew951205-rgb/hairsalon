@@ -79,9 +79,9 @@ const seoByPath = {
       "查看 VOV Hair Salon 最新消息詳情、活動公告與嘉義美髮造型資訊。",
   },
   "/services": {
-    title: "服務價目表 | 嘉義剪髮、染髮、燙髮、頭皮養護 | VOV Hair Salon",
+    title: "嘉義美髮價目表｜洗剪 NT$500 起、染髮 NT$1,500 起、燙髮 NT$2,000 起 | VOV Hair Salon",
     description:
-      "查看 VOV Hair Salon 嘉義剪髮、染髮、燙髮與頭皮養護價目表，依髮長、髮量與設計需求提供專業建議。",
+      "VOV Hair Salon 嘉義市東區透明價目表：洗剪套餐 NT$700 起（學生 NT$500 起）、質感染髮 NT$1,500 起、韓系燙髮 NT$2,000 起、頭皮 SPA NT$1,200 起，歡迎線上預約諮詢。",
   },
   "/portfolio": {
     title: "作品集 | 嘉義染髮、燙髮、剪髮作品 | VOV Hair Salon",
@@ -109,14 +109,14 @@ const seoByPath = {
       "VOV Hair Salon 嘉義剪髮推薦，提供洗剪特惠套餐、女生剪髮、臉型髮型設計與剪髮作品參考。位於嘉義市東區民權路，歡迎線上預約。",
   },
   "/chiayi-perm": {
-    title: "嘉義燙髮推薦 | 韓系燙髮、自然大捲、燙髮作品 | VOV Hair Salon",
+    title: "嘉義燙髮推薦｜韓系自然大捲 NT$2,000 起・好整理不傷髮 | VOV Hair Salon",
     description:
-      "VOV Hair Salon 嘉義燙髮推薦，依照髮質、髮量與臉型設計自然捲度，提供韓系燙髮、自然大捲與燙髮作品參考。",
+      "嘉義燙髮價位透明：男士燙髮 NT$2,000 起、女神燙髮 NT$3,000 起。VOV Hair Salon 依臉型與髮況客製自然捲度與燙前防護，嘉義市東區民權路可線上預約。",
   },
   "/chiayi-hair-color": {
-    title: "嘉義染髮推薦 | 質感髮色、霧感染髮、染髮作品 | VOV Hair Salon",
+    title: "嘉義染髮推薦｜顯白霧感髮色 NT$1,500 起・質感染護 | VOV Hair Salon",
     description:
-      "VOV Hair Salon 嘉義染髮推薦，提供質感髮色、自然顯白色調、霧感染髮與染髮作品參考，歡迎線上預約諮詢。",
+      "嘉義染髮推薦 VOV Hair Salon：男士染髮 NT$1,500 起、女神染髮 NT$2,000 起。依膚色冷暖與髮況調配霧感、奶茶棕等耐看髮色，含染前防護與居家保養建議。",
   },
   "/chiayi-exosome-scalp-spa": {
     title: "嘉義高壓氧外泌體毛囊再生頭皮SPA推薦 | VOV Hair Salon",
